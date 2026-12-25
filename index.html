@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una Navidad con luz propia</title>
+<meta name="claude:search" content="Tarjeta navideña interactiva en español. Se encienden esferas de un árbol para leer buenos deseos y al final se abre una carta para 2027. Cielo nocturno, nieve y luces doradas.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--noche:#0d1b33;--hondo:#07101f;--pino:#1f5b47;--oro:#e8c47a;--nieve:#f4f1ea;--baya:#b83b4b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#21406b,var(--noche) 45%,var(--hondo));color:var(--nieve);font-family:Mulish,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{max-width:34rem;margin:auto;padding:2.5rem 1.2rem}
+h1{font:600 clamp(2.4rem,10vw,3.6rem)/1.05 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+.sub{margin-top:.8rem;line-height:1.6;opacity:.85}
+svg{width:min(100%,24rem);display:block;margin:1rem auto;overflow:visible}
+.esfera{cursor:pointer;outline:none}
+.esfera>circle{fill:#5a6680;stroke:var(--oro);stroke-width:2;transition:fill .5s,filter .5s}
+.esfera:hover>circle,.esfera:focus-visible>circle{stroke:#fff;stroke-width:4}
+.esfera.on>circle{fill:var(--c);filter:drop-shadow(0 0 10px var(--c))}
+#estrella{fill:#56617a;transition:fill 1s,filter 1s}
+.fin #estrella{fill:var(--oro);filter:drop-shadow(0 0 18px var(--oro))}
+#deseo{min-height:5.5rem;font:italic 500 1.45rem/1.35 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+#cuenta{color:var(--oro);font-size:.9rem}
+button{margin-top:1.2rem;font:600 1rem Mulish,system-ui,sans-serif;padding:.9rem 1.8rem;border-radius:99px;border:0;background:var(--oro);color:var(--hondo);cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#carta{margin-top:2rem;background:var(--nieve);color:#1c2740;padding:2.2rem 1.6rem;border-radius:4px;box-shadow:inset 0 0 0 6px var(--nieve),inset 0 0 0 7px var(--oro),0 20px 50px #0008;font:500 1.35rem/1.55 "Cormorant Garamond",Georgia,serif;animation:abrir 1s ease}
+#carta p+p{margin-top:1rem}
+#carta .firma{font-style:italic;color:var(--baya)}
+[hidden]{display:none!important}
+@keyframes abrir{from{opacity:0;transform:translateY(20px) scaleY(.85)}}
+@media(prefers-reduced-motion:reduce){#carta{animation:none}}
+h1{font:400 clamp(2.8rem,12vw,4.4rem)/1.15 "Great Vibes",cursive;background:linear-gradient(100deg,#c99a45,#fff3cf,#e8c47a,#fff3cf,#c99a45);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em}
+.luna{position:fixed;top:5.5rem;right:7%;width:54px;height:54px;border-radius:50%;box-shadow:-14px 8px 0 0 #fbe9b7;filter:drop-shadow(0 0 14px #fbe9b7);opacity:.8;transform:scale(.8)}
+.guirnalda{display:flex;justify-content:space-around;border-top:2px solid #2f7a5f;position:relative;z-index:2}
+.guirnalda i{width:11px;height:17px;border-radius:50%;margin-top:3px;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:titila 2.4s ease-in-out infinite alternate}
+.guirnalda i:nth-child(even){margin-top:13px;animation-delay:-1.2s}
+@keyframes titila{to{opacity:.35}}
+button{background:linear-gradient(120deg,#fff0c4,#e8b55a);box-shadow:0 0 28px #e8c47a88}
+#carta{position:relative;padding:2.6rem 1.8rem;border-radius:10px;background:radial-gradient(circle at 50% 0,#fffdf8,#f7ead7);color:#4a1f2e;box-shadow:inset 0 0 0 8px #fdf6ea,inset 0 0 0 10px #c99a45,inset 0 0 0 14px #fdf6ea,inset 0 0 0 15px #b83b4b,0 0 50px #e8c47a55}
+#carta .titulo{font:400 3.6rem/1.2 "Great Vibes",cursive;color:var(--baya)}
+.sep{color:#c99a45;font-size:1.6rem;margin:0 0 .8rem}
+#carta .firma{font:400 1.9rem/1.4 "Great Vibes",cursive;margin-top:1.6rem}
+.sello{width:58px;height:58px;margin:1.2rem auto 0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0606f,#8e2232);color:#ffe6c2;font-size:1.7rem;box-shadow:0 4px 10px #0005,0 0 0 4px #a82f40}
+@media(prefers-reduced-motion:reduce){.guirnalda i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<div class="luna" aria-hidden="true"></div>
+<div class="guirnalda" aria-hidden="true"><i style="--c:#ff6b78"></i><i style="--c:#ffd36b"></i><i style="--c:#6bc8ff"></i><i style="--c:#7ee0a8"></i><i style="--c:#d39bff"></i><i style="--c:#ff6b78"></i><i style="--c:#ffd36b"></i><i style="--c:#6bc8ff"></i><i style="--c:#7ee0a8"></i><i style="--c:#d39bff"></i><i style="--c:#ff6b78"></i><i style="--c:#ffd36b"></i><i style="--c:#6bc8ff"></i></div>
+<main>
+<h1 id="saludo">Que tu Navidad brille bonito</h1>
+<p class="sub">Este árbol guarda algunos deseos para ti. Toca cada esfera para encenderlo.</p>
+<svg viewBox="0 0 320 370" aria-label="Árbol de Navidad">
+<rect x="143" y="315" width="34" height="42" rx="4" fill="#6b4630"/>
+<path d="M160 45 235 150H205L268 235H232L300 325H20L88 235H52L115 150H85Z" fill="var(--pino)" stroke="#2f7a5f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M112 140Q165 175 218 138M80 222Q170 275 244 218M50 305Q170 355 278 302" fill="none" stroke="var(--oro)" stroke-width="2" stroke-dasharray="1 11" stroke-linecap="round"/>
+<path id="estrella" d="M160 12l10 23 25 2-19 17 6 25-22-13-22 13 6-25-19-17 25-2z"/>
+<ellipse cx="160" cy="359" rx="150" ry="9" fill="#dfe8f5" opacity=".85"/><rect x="48" y="325" width="48" height="34" rx="3" fill="#b83b4b"/><path d="M72.0 325v34M48 342.0h48M72.0 325q-18-18-14-2zq18-18 14-2z" fill="none" stroke="#f6d999" stroke-width="4" stroke-linejoin="round"/><rect x="100" y="337" width="32" height="22" rx="3" fill="#3c6fb0"/><path d="M116.0 337v22M100 348.0h32M116.0 337q-18-18-14-2zq18-18 14-2z" fill="none" stroke="#f6d999" stroke-width="4" stroke-linejoin="round"/><rect x="214" y="321" width="42" height="38" rx="3" fill="#7d4aa8"/><path d="M235.0 321v38M214 340.0h42M235.0 321q-18-18-14-2zq18-18 14-2z" fill="none" stroke="#f6d999" stroke-width="4" stroke-linejoin="round"/><rect x="261" y="335" width="32" height="24" rx="3" fill="#b83b4b"/><path d="M277.0 335v24M261 347.0h32M277.0 335q-18-18-14-2zq18-18 14-2z" fill="none" stroke="#f6d999" stroke-width="4" stroke-linejoin="round"/>
+<g id="esferas"></g>
+</svg>
+<p id="cuenta">0 de 5 luces encendidas</p>
+<p id="deseo" aria-live="polite"></p>
+<button id="abrir" hidden>💌 Abrir mi carta</button>
+<section id="carta" hidden>
+<p class="titulo">Mi Tali</p>
+<div class="sep">❦</div>
+<p>Hay personas que llegan y, sin hacer ruido, se vuelven lo mejor del día. Tú eres la mía.</p>
+<p>Me encanta tu sonrisa, y me encanta todavía más cuando tengo algo que ver con ella.</p>
+<p>Confieso que cuando estoy contigo, el tiempo se me pasa demasiado rápido.</p>
+<p>Para este 2027 no quiero pedir mucho: más tardes a tu lado, muchas risas compartidas y la oportunidad de demostrarte lo especial que eres para mí.</p>
+<p class="firma">Con todo mi cariño,<br>y la ilusión de compartir el 2027 contigo</p>
+<div class="sello">♥</div>
+</section>
+</main>
+<script>
+const NOMBRE="Mi Tali";
+if(NOMBRE) saludo.textContent=NOMBRE+", que tu Navidad brille bonito";
+const datos=[
+[160,115,"#d9475a","Que nunca te falten motivos para sonreír como tú sabes."],
+[128,195,"#e8a93c","Que en tus días difíciles encuentres un abrazo. Yo me apunto."],
+[198,200,"#4aa3df","Que tus sueños de 2027 encuentren el camino para cumplirse."],
+[103,282,"#a873d9","Que la salud y el cariño se queden en tu casa todo el año."],
+[212,280,"#45b98a","Y que en 2027 haya muchos momentos tuyos y míos."]];
+let n=0;
+datos.forEach(([x,y,c,t],i)=>{
+ const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+ g.setAttribute("class","esfera");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Encender esfera "+(i+1));
+ g.style.setProperty("--c",c);
+ g.innerHTML=`<circle cx="${x}" cy="${y}" r="17"/><rect x="${x-5}" y="${y-23}" width="10" height="7" fill="#e8c47a"/><ellipse cx="${x-6}" cy="${y-6}" rx="4" ry="6" fill="#fff" opacity=".55" style="fill:#fff;stroke:none"/>`;
+ const tocar=()=>{
+  deseo.textContent=t;
+  if(!g.classList.contains("on")){g.classList.add("on");n++;cuenta.textContent=n+" de 5 luces encendidas";chispas(g.getBoundingClientRect(),c,30);
+   if(n==5){document.body.classList.add("fin");cuenta.textContent="El árbol está encendido. Hay una carta para ti.";abrir.hidden=false}}
+ };
+ g.onclick=tocar;
+ g.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tocar()}};
+ esferas.appendChild(g);
+});
+abrir.onclick=()=>{abrir.hidden=true;carta.hidden=false;carta.scrollIntoView({behavior:"smooth"});
+ [0,400,800].forEach(d=>setTimeout(()=>chispas({x:Math.random()*innerWidth,y:Math.random()*innerHeight/2,width:0,height:0},"#e8c47a",60),d))};
+const cv=nieve,cx=cv.getContext("2d"),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,luces=[];
+const medir=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};medir();onresize=medir;
+const copos=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,v:Math.random()*.6+.3}));
+function chispas(b,c,k){if(quieto)return;for(let i=0;i<k;i++){const a=Math.random()*6.28,s=Math.random()*4+1;luces.push({x:b.x+b.width/2,y:b.y+b.height/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,v:1,c})}}
+(function pintar(t){
+ cx.clearRect(0,0,W,H);cx.fillStyle="#fff";cx.globalAlpha=.7;
+ copos.forEach(f=>{if(!quieto){f.y+=f.v;f.x+=Math.sin((t||0)/1500+f.r*5)*.3;if(f.y>H)f.y=-5}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});
+ luces=luces.filter(l=>l.v>0);
+ luces.forEach(l=>{l.x+=l.vx;l.y+=l.vy;l.vy+=.05;l.v-=.015;cx.globalAlpha=Math.max(l.v,0);cx.fillStyle=l.c;cx.beginPath();cx.arc(l.x,l.y,2.5,0,7);cx.fill()});
+ requestAnimationFrame(pintar);
+})();
+</script>
+</body>
+</html>
